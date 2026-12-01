@@ -49,7 +49,7 @@ chmod 600 .env
 python -c "import secrets; print(secrets.token_urlsafe(64))"
 ```
 
-Ветка должна быть отправлена в GitHub до клонирования. Для закрытого репозитория
+Ветка уже опубликована в GitHub. Для закрытого репозитория
 используйте HTTPS с токеном через запрос пароля Git либо загрузите архив ветки
 через Files и распакуйте в `~/Vote-platform-backend`. Не помещайте токен в URL.
 В папке должен находиться `manage.py`.
@@ -139,7 +139,8 @@ python manage.py seed_pythonanywhere_demo --refresh-election
 - **Virtualenv**: `/home/voteplatform21/.virtualenvs/dobush`
 
 Откройте **WSGI configuration file** по ссылке во вкладке Web. Полностью замените
-его содержимое следующим кодом, подставив свой логин:
+его содержимое следующим кодом (логин уже заполнен). Готовый файл для копирования:
+[`deploy/pythonanywhere/voteplatform21_wsgi.py`](deploy/pythonanywhere/voteplatform21_wsgi.py).
 
 ```python
 import sys
