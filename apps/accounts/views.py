@@ -15,6 +15,9 @@ def get_client_ip(request):
     return request.META.get('REMOTE_ADDR')
 
 class AdminLoginView(APIView):
+    # Credentials in the request body establish a new session. A stale bearer
+    # token saved by the browser must not block signing in again.
+    authentication_classes = ()
     permission_classes = [permissions.AllowAny]
     throttle_classes = [AuthAttemptThrottle]
 
