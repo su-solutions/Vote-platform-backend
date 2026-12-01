@@ -8,6 +8,8 @@ venv/
 # Django
 db.sqlite3
 db.sqlite3-journal
+db.sqlite3-wal
+db.sqlite3-shm
 *.log
 /media/
 /staticfiles/
@@ -17,6 +19,7 @@ db.sqlite3-journal
 .env.*
 !.env.example
 !.env.docker.example
+!.env.pythonanywhere.example
 
 # Редакторы и ОС
 .DS_Store

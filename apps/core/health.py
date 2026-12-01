@@ -51,7 +51,8 @@ def readiness(request):
     checks["cache"] = "ok" if cache_available() else "degraded"
 
     checks["config"] = "ok"
-    if settings.IS_PRODUCTION:
+    # The free demo profile has no PostgreSQL/Redis/HA infrastructure.
+    if settings.IS_PRODUCTION and not getattr(settings, 'IS_PYTHONANYWHERE', False):
         from apps.core.system_checks import run_all
 
         failures = [r.code for r in run_all(skip={'check_migrations'}) if not r.ok]

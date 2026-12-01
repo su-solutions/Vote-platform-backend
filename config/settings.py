@@ -13,7 +13,9 @@ load_dotenv(BASE_DIR / '.env')
 # DJANGO_ENV объявлен раньше остальных настроек: от него зависят значения
 # по умолчанию. Без него поведение остаётся прежним — живой деплой не ломается.
 DJANGO_ENV = os.getenv('DJANGO_ENV', 'development').strip().lower()
-IS_PRODUCTION = DJANGO_ENV == 'production'
+# PythonAnywhere free is a public demo deployment with production security.
+IS_PYTHONANYWHERE = DJANGO_ENV == 'pythonanywhere'
+IS_PRODUCTION = DJANGO_ENV in {'production', 'pythonanywhere'}
 
 # Режим развёртывания (ТЗ п.32, 33):
 #   'production' — штатный боевой режим с доменом и TLS (по умолчанию при DJANGO_ENV=production)
@@ -127,12 +129,14 @@ ASGI_APPLICATION = 'config.asgi.application'
 # ==============================================================================
 # DATABASE (ТЗ п.12, 13, 102)
 # ==============================================================================
-# В production поддерживается только PostgreSQL. SQLite и MySQL остаются
+# Основной production поддерживает только PostgreSQL. Бесплатный демо-профиль
+# PythonAnywhere — явное исключение без гарантий конкурентного production.
+# SQLite и MySQL остаются
 # доступными для локальной разработки, но в production приложение обязано
 # падать на старте, а не молча работать на непригодной базе.
 DB_ENGINE = os.getenv('DB_ENGINE', 'postgresql' if IS_PRODUCTION else 'sqlite').strip().lower()
 
-if IS_PRODUCTION and DB_ENGINE != 'postgresql':
+if IS_PRODUCTION and not IS_PYTHONANYWHERE and DB_ENGINE != 'postgresql':
     raise ImproperlyConfigured(
         f"DJANGO_ENV=production требует DB_ENGINE=postgresql, получено {DB_ENGINE!r}. "
         "SQLite и MySQL не поддерживаются в production (ТЗ п.12)."

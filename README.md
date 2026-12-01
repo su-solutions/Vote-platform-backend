@@ -5,6 +5,11 @@ Backend платформы студенческих выборов: тайное
 
 Django 5.2 · DRF · PostgreSQL · Celery · Redis
 
+Ветка `deploy-for-pythonaywhere`: бесплатный демо-деплой на PythonAnywhere
+(SQLite, WSGI, задачи без Redis). Пошаговая настройка и тестовые аккаунты:
+[DEPLOY_PYTHONANYWHERE.md](DEPLOY_PYTHONANYWHERE.md).
+Основной профиль PostgreSQL сохранён; демо использует `config.settings_pythonanywhere`.
+
 ---
 
 ## Главные инварианты
