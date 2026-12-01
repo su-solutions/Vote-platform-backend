@@ -108,3 +108,19 @@ class PythonAnywhereDemoTest(TestCase):
         static = self.client.get('/static/admin/css/base.css', secure=True)
         self.assertEqual(static.status_code, 200)
         static.close()
+
+    @override_settings(CORS_ALLOWED_ORIGINS=['https://dobush.kg', 'https://www.dobush.kg'])
+    def test_frontend_preflight_for_apex_and_www(self):
+        for origin in ('https://dobush.kg', 'https://www.dobush.kg'):
+            for path, method in (('/api/v1/universities/', 'GET'),
+                                 ('/api/v1/auth/student/login/', 'POST')):
+                with self.subTest(origin=origin, path=path):
+                    response = self.client.options(
+                        path, secure=True, HTTP_ORIGIN=origin,
+                        HTTP_ACCESS_CONTROL_REQUEST_METHOD=method,
+                        HTTP_ACCESS_CONTROL_REQUEST_HEADERS='content-type,authorization',
+                    )
+                    self.assertEqual(response.status_code, 200)
+                    self.assertEqual(response['Access-Control-Allow-Origin'], origin)
+                    self.assertIn(method, response['Access-Control-Allow-Methods'])
+                    self.assertIn('content-type', response['Access-Control-Allow-Headers'])

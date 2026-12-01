@@ -4,7 +4,7 @@
 `config.settings_pythonanywhere`. Проверено локально на Python 3.12.
 
 Аккаунт: `voteplatform21`. Backend: `https://voteplatform21.pythonanywhere.com`.
-Frontend: `https://dobush.kg`. Значения ниже уже заполнены под этот аккаунт.
+Frontend: `https://dobush.kg` и `https://www.dobush.kg`. Значения ниже уже заполнены под этот аккаунт.
 
 ## Что будет работать
 
@@ -65,15 +65,15 @@ DJANGO_SETTINGS_MODULE=config.settings_pythonanywhere
 DJANGO_SECRET_KEY=ВСТАВЬТЕ_СГЕНЕРИРОВАННЫЙ_КЛЮЧ
 DJANGO_DEBUG=False
 DJANGO_ALLOWED_HOSTS=voteplatform21.pythonanywhere.com
-DJANGO_CORS_ALLOWED_ORIGINS=https://dobush.kg
-DJANGO_CSRF_TRUSTED_ORIGINS=https://voteplatform21.pythonanywhere.com,https://dobush.kg
+DJANGO_CORS_ALLOWED_ORIGINS=https://dobush.kg,https://www.dobush.kg
+DJANGO_CSRF_TRUSTED_ORIGINS=https://voteplatform21.pythonanywhere.com,https://dobush.kg,https://www.dobush.kg
 LOG_LEVEL=WARNING
 LOG_FORMAT=plain
 DEMO_ADMIN_PASSWORD=ЗАДАЙТЕ_СВОЙ_СЛОЖНЫЙ_ПАРОЛЬ
 DEMO_STUDENT_PASSWORD=ЗАДАЙТЕ_ДРУГОЙ_СЛОЖНЫЙ_ПАРОЛЬ
 ```
 
-Frontend уже задан как `https://dobush.kg`. Если он изменится, обновите оба списка origin. Origin содержит протокол
+Разрешены оба origin frontend: `https://dobush.kg` и `https://www.dobush.kg`. Если он изменится, обновите оба списка origin. Origin содержит протокол
 и при необходимости порт, без пути и завершающего `/`. `ALLOWED_HOSTS` содержит
 только hostname. Пароли должны проходить стандартные валидаторы Django:
 не используйте простые числовые пароли. Не публикуйте `.env`.
