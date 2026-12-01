@@ -3,6 +3,9 @@
 Ветка: `deploy-for-pythonaywhere` (именно такое написание). Профиль Django:
 `config.settings_pythonanywhere`. Проверено локально на Python 3.12.
 
+Аккаунт: `voteplatform21`. Backend: `https://voteplatform21.pythonanywhere.com`.
+Frontend: `https://dobush.kg`. Значения ниже уже заполнены под этот аккаунт.
+
 ## Что будет работать
 
 API, Django admin, вход администратора и студентов по email/паролю, управление
@@ -53,24 +56,24 @@ python -c "import secrets; print(secrets.token_urlsafe(64))"
 
 ## 2. Заполнить `.env`
 
-В **Files** откройте `/home/YOUR_USERNAME/Vote-platform-backend/.env`.
-Замените `YOUR_USERNAME` на логин аккаунта, а домен — на точный адрес из Web.
+В **Files** откройте `/home/voteplatform21/Vote-platform-backend/.env`.
+Указан аккаунт `voteplatform21`; убедитесь, что домен совпадает с адресом во вкладке Web.
 Сгенерированный ключ скопируйте в `DJANGO_SECRET_KEY`.
 
 ```dotenv
 DJANGO_SETTINGS_MODULE=config.settings_pythonanywhere
 DJANGO_SECRET_KEY=ВСТАВЬТЕ_СГЕНЕРИРОВАННЫЙ_КЛЮЧ
 DJANGO_DEBUG=False
-DJANGO_ALLOWED_HOSTS=YOUR_USERNAME.pythonanywhere.com
-DJANGO_CORS_ALLOWED_ORIGINS=http://localhost:3000,https://your-frontend.vercel.app
-DJANGO_CSRF_TRUSTED_ORIGINS=https://YOUR_USERNAME.pythonanywhere.com,http://localhost:3000,https://your-frontend.vercel.app
+DJANGO_ALLOWED_HOSTS=voteplatform21.pythonanywhere.com
+DJANGO_CORS_ALLOWED_ORIGINS=https://dobush.kg
+DJANGO_CSRF_TRUSTED_ORIGINS=https://voteplatform21.pythonanywhere.com,https://dobush.kg
 LOG_LEVEL=WARNING
 LOG_FORMAT=plain
 DEMO_ADMIN_PASSWORD=ЗАДАЙТЕ_СВОЙ_СЛОЖНЫЙ_ПАРОЛЬ
 DEMO_STUDENT_PASSWORD=ЗАДАЙТЕ_ДРУГОЙ_СЛОЖНЫЙ_ПАРОЛЬ
 ```
 
-Уберите вымышленные frontend-домены и впишите реальные. Origin содержит протокол
+Frontend уже задан как `https://dobush.kg`. Если он изменится, обновите оба списка origin. Origin содержит протокол
 и при необходимости порт, без пути и завершающего `/`. `ALLOWED_HOSTS` содержит
 только hostname. Пароли должны проходить стандартные валидаторы Django:
 не используйте простые числовые пароли. Не публикуйте `.env`.
@@ -132,8 +135,8 @@ python manage.py seed_pythonanywhere_demo --refresh-election
 **Web → Add a new web app → Free domain → Manual configuration → Python 3.12**.
 Версия должна совпадать с виртуальным окружением.
 
-- **Source code** и **Working directory**: `/home/YOUR_USERNAME/Vote-platform-backend`
-- **Virtualenv**: `/home/YOUR_USERNAME/.virtualenvs/dobush`
+- **Source code** и **Working directory**: `/home/voteplatform21/Vote-platform-backend`
+- **Virtualenv**: `/home/voteplatform21/.virtualenvs/dobush`
 
 Откройте **WSGI configuration file** по ссылке во вкладке Web. Полностью замените
 его содержимое следующим кодом, подставив свой логин:
@@ -141,7 +144,7 @@ python manage.py seed_pythonanywhere_demo --refresh-election
 ```python
 import sys
 
-project_home = '/home/YOUR_USERNAME/Vote-platform-backend'
+project_home = '/home/voteplatform21/Vote-platform-backend'
 if project_home not in sys.path:
     sys.path.insert(0, project_home)
 
@@ -153,8 +156,8 @@ from pythonanywhere_wsgi import application
 
 | URL | Directory |
 | --- | --- |
-| `/static/` | `/home/YOUR_USERNAME/Vote-platform-backend/staticfiles` |
-| `/media/` | `/home/YOUR_USERNAME/Vote-platform-backend/media` |
+| `/static/` | `/home/voteplatform21/Vote-platform-backend/staticfiles` |
+| `/media/` | `/home/voteplatform21/Vote-platform-backend/media` |
 
 При необходимости создайте `media`: `mkdir -p ~/Vote-platform-backend/media`.
 Включите **Force HTTPS**, если переключатель доступен, затем нажмите **Reload**.
@@ -175,7 +178,7 @@ from pythonanywhere_wsgi import application
 Для frontend задайте и затем пересоберите/перезапустите его:
 
 ```dotenv
-NEXT_PUBLIC_API_URL=https://YOUR_USERNAME.pythonanywhere.com/api/v1
+NEXT_PUBLIC_API_URL=https://voteplatform21.pythonanywhere.com/api/v1
 ```
 
 Его точный адрес должен быть в `DJANGO_CORS_ALLOWED_ORIGINS` backend.
